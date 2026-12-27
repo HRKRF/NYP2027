@@ -148,8 +148,12 @@ if (!configured) {
     unsubMine = onSnapshot(query(collection(db, 'wishes'), where('uid', '==', me)), snap => { mine = new Map(snap.docs.map(d => [d.id, norm(d)])); renderWall() }, () => {});
     // admin?
     isAdmin = false; unsubAll && unsubAll(); unsubAll = null; all = new Map();
-    if (!user.isAnonymous) { try { isAdmin = (await getDoc(doc(db, 'admins', user.uid))).exists() } catch (e) { isAdmin = false } }
-    if (!user.isAnonymous && !isAdmin) { $('aderr').textContent = 'Tài khoản này chưa có quyền quản trị.'; await signOut(auth); return }
+    let why = '';
+    if (!user.isAnonymous) {
+      try { isAdmin = (await getDoc(doc(db, 'admins', user.uid))).exists(); if (!isAdmin) why = `Đăng nhập đúng, nhưng chưa có document "${user.uid}" trong collection "admins" của Firestore. Tạo document với ID đúng bằng dãy UID này.` }
+      catch (e) { isAdmin = false; why = `Không đọc được danh sách quản trị (${e && e.code ? e.code : 'lỗi'}). Kiểm tra đã dán và bấm Publish nội dung firestore.rules trong Firestore → Rules chưa. UID của bạn: ${user.uid}` }
+    }
+    if (!user.isAnonymous && !isAdmin) { $('aderr').textContent = why || 'Tài khoản này chưa có quyền quản trị.'; $('aderr').style.userSelect = 'all'; await signOut(auth); return }
     if (isAdmin) unsubAll = onSnapshot(query(collection(db, 'wishes'), limit(2000)), snap => { all = new Map(snap.docs.map(d => [d.id, norm(d)])); renderAdmin() }, () => {});
     renderAdmin();
   });
