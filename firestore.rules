@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function validWish(d) {
+      return d.keys().hasOnly(['name', 'msg', 'st', 'uid', 'ts', 'tsc'])
+        && d.name is string && d.name.size() <= 40
+        && d.msg is string && d.msg.size() > 0 && d.msg.size() <= 240
+        && d.st in ['ok', 'pending']
+        && d.uid == request.auth.uid
+        && d.ts == request.time
+        && d.tsc is number;
+    }
+
+    // Lời chúc
+    match /wishes/{id} {
+      allow read: if resource.data.st == 'ok'
+                  || (signedIn() && resource.data.uid == request.auth.uid)
+                  || isAdmin();
+      allow create: if signedIn() && validWish(request.resource.data);
+      allow update: if isAdmin()
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st'])
+                    && request.resource.data.st in ['ok', 'pending'];
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    // Bộ đếm lượt tải khung avatar: chỉ được tăng đúng 1 mỗi lần
+    match /stats/avatar {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['downloads']) && request.resource.data.downloads == 1;
+      allow update: if request.resource.data.keys().hasOnly(['downloads'])
+                    && request.resource.data.downloads == resource.data.downloads + 1;
+    }
+
+    // Danh sách quản trị viên: chỉ tạo/sửa trong Firebase Console
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
