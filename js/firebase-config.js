@@ -12,5 +12,5 @@ export const firebaseConfig = {
 // 2) Tên đăng nhập quản trị -> email của tài khoản tạo trong Firebase Authentication.
 //    KHÔNG ghi mật khẩu ở đây. Mật khẩu chỉ đặt trong Firebase Console.
 export const ADMIN_USERS = {
-  "PTVH": "ptvh@karofi-nyp2027.web.app"
+  "PTVH": "hoachdinhphattriennnl@gmail.com"
 };
