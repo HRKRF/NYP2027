@@ -389,8 +389,7 @@ a{color:inherit;text-underline-offset:3px}::selection{background:#ffe46b;color:v
 .steps li{display:flex;gap:14px;align-items:flex-start;color:var(--ice)}
 .steps b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:italic 800 16px "Exo 2",sans-serif}
 .steps span{padding-top:4px}
-.avbox{padding:clamp(16px,2.2vw,22px);display:flex;flex-direction:column;justify-content:center;transition:transform .45s var(--ease),box-shadow .45s,border-color .45s,background .45s}
-.avbox:hover,.avbox:focus-within{transform:translateY(-6px);background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.08) 45%),rgba(14,78,185,.48);border-color:rgba(220,245,255,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 1px rgba(170,235,255,.5),0 0 40px rgba(140,225,255,.65),0 24px 46px rgba(0,25,90,.3)}
+.avbox{padding:clamp(16px,2.2vw,22px);display:flex;flex-direction:column;justify-content:center}
 .cv{position:relative;width:100%;max-width:min(100%,calc(100svh - 310px));min-width:min(100%,240px);margin:0 auto;border-radius:18px;overflow:hidden;aspect-ratio:1;background:#0b55d6;touch-action:none;cursor:grab}
 .cv.drag{cursor:grabbing}
 .cv canvas{display:block;width:100%;height:100%}
@@ -426,7 +425,7 @@ input[type=range]{width:100%;accent-color:#ffd53d;height:44px}
           <li><b class="goldf">3</b><span>Bấm “Tải ảnh” để lưu và đặt làm ảnh đại diện.</span></li>
         </ol>
       </div>
-      <div class="avbox gl rv">
+      <div class="avbox gl">
         <div class="cv" id="cv"><canvas id="avc" width="900" height="900" aria-label="Xem trước avatar với khung NYP 2027" role="img"></canvas></div>
         <input class="sr" type="file" id="avfile" accept="image/*">
         <div class="ctl">
