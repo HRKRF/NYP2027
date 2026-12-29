@@ -328,11 +328,11 @@ a{color:inherit;text-underline-offset:3px}::selection{background:#ffe46b;color:v
 <div class="mgov" id="mgov" role="dialog" aria-modal="true" aria-labelledby="mgh">
   <div class="mgbox gl">
     <div class="mghd"><h2 id="mgh">Minigame tại sảnh check-in</h2><button class="btn thin" id="mgx" type="button">Đóng</button></div>
-    <p class="mgsub">Đến sảnh chương trình trước giờ khai mạc để check-in, chụp ảnh và thử sức với 3 minigame.</p>
+    <p class="mgsub">Đến sảnh chương trình trước giờ bắt đầu để checkin và thử sức với 3 minigame.</p>
     <div class="mggrid">
-      <article class="mgc gl"><span class="num goldf">Minigame 1</span><h3>Đua thuyền Kapi</h3><p>Quét mã QR tại sảnh, nhập mã PIN phòng do Ban tổ chức đưa ra. Chọn Kapi, chọn thuyền rồi gõ thật nhanh, thật đúng câu hiện trên màn hình để thuyền về đích trước!</p><small>Mở game từ Zalo/Facebook: bấm “⋯” → “Mở bằng trình duyệt” để không bị ngắt kết nối.</small><a class="btn goldf" href="https://kapi-dua-thuyen-2027.netlify.app/" target="_blank" rel="noopener">Vào game</a></article>
-      <article class="mgc soon gl"><span class="num thin">Minigame 2</span><h3>Sẽ cập nhật</h3><p>Thông tin minigame thứ hai sẽ được Ban tổ chức công bố sớm.</p></article>
-      <article class="mgc soon gl"><span class="num thin">Minigame 3</span><h3>Sẽ cập nhật</h3><p>Thông tin minigame thứ ba sẽ được Ban tổ chức công bố sớm.</p></article>
+      <article class="mgc gl"><div class="mgimg"><img src="assets/mg1.webp" alt="Minigame Kapi đua thuyền" width="720" height="405" loading="lazy"></div><span class="num goldf">Minigame 1</span><h3>Kapi đua thuyền</h3><p>Quét mã QR hoặc chọn “Vào game”, nhập mã PIN do Ban tổ chức đưa ra. Chọn nhân vật và gõ thật nhanh và chính xác các cụm từ hiển thị trên màn hình để thuyền về đích trước!</p><small>Khuyến khích mở bằng trình duyệt để không bị ngắt kết nối.</small><a class="btn goldf" href="https://kapi-dua-thuyen-2027.netlify.app/" target="_blank" rel="noopener">Vào game</a></article>
+      <article class="mgc gl"><div class="mgimg"><img src="assets/mg2.webp" alt="Thử thách đồng đội cùng Nintendo" width="720" height="405" loading="lazy"></div><span class="num goldf">Minigame 2</span><h3>Thử thách đồng đội cùng Nintendo</h3><p>Cùng đồng đội chinh phục những thử thách vui nhộn, đòi hỏi đúng tinh thần Tốc độ – Kỷ luật – Linh hoạt, dưới sự hướng dẫn của quản trò.</p></article>
+      <article class="mgc soon gl"><div class="mgimg"><img src="assets/mg3.webp" alt="Minigame 3 đang cập nhật" width="720" height="405" loading="lazy"></div><span class="num thin">Minigame 3</span><h3>Đang cập nhật</h3><p>Thông tin minigame sẽ được Ban tổ chức công bố, cùng chờ đón nhé!</p></article>
     </div>
   </div>
 </div>
@@ -370,21 +370,24 @@ a{color:inherit;text-underline-offset:3px}::selection{background:#ffe46b;color:v
 .sign .board p{margin:8px 2px 0;font-size:12.5px;line-height:1.45;color:var(--ice);text-align:center}
 .sign .mgbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;min-height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.7);font:700 12.5px "Be Vietnam Pro",sans-serif;cursor:pointer}
 .sign .mgbtn svg{width:14px;height:14px}
-.mgov{position:fixed;inset:0;z-index:55;display:none;place-items:center;padding:20px;background:rgba(2,16,50,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mgov{position:fixed;inset:0;z-index:55;display:none;place-items:center;padding:20px;background:rgba(6,135,219,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .mgov.open{display:grid}
-.mgbox{width:min(920px,100%);max-height:calc(100svh - 40px);overflow:auto;padding:clamp(20px,3vw,30px);border-radius:28px;animation:pop .5s cubic-bezier(.3,1.4,.5,1) both}
+.mgbox{background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 42%),#0687db!important;width:min(960px,100%);max-height:calc(100svh - 40px);overflow:auto;padding:clamp(20px,3vw,30px);border-radius:28px;animation:pop .5s cubic-bezier(.3,1.4,.5,1) both}
 .mghd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
 .mghd h2{font-size:clamp(22px,2.6vw,30px)}
 .mgsub{color:var(--soft);font-size:14px;margin:0 0 18px}
 .mggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:760px){.mggrid{grid-template-columns:minmax(0,1fr)}}
-.mgc{padding:16px;border-radius:20px;display:flex;flex-direction:column;gap:8px}
+.mgc{padding:12px 12px 16px;border-radius:20px;display:flex;flex-direction:column;gap:8px}
+.mgc .mgimg{aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.5);margin-bottom:4px}
+.mgc .mgimg img{width:100%;height:100%;object-fit:cover;display:block}
+.mgc>*:not(.mgimg){margin-inline:4px}
 .mgc .num{display:inline-block;align-self:flex-start;font:italic 800 13px "Exo 2",sans-serif;padding:3px 12px;border-radius:999px}
 .mgc h3{font-size:19px}
 .mgc p{margin:0;font-size:13.5px;line-height:1.55;color:var(--ice)}
 .mgc small{color:var(--soft);font-size:12.5px;line-height:1.5}
 .mgc .btn{margin-top:auto;align-self:flex-start}
-.mgc.soon{border-style:dashed;opacity:.85}
+.mgc.soon{border-style:dashed}
 .mgc.soon h3{color:var(--soft)}
 .sign .pole{width:10px;height:var(--pole,30px);border-radius:0 0 4px 4px;background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,.8),rgba(255,255,255,.3));box-shadow:0 0 10px rgba(160,230,255,.6);position:relative}
 .sign .pole::after{content:"";position:absolute;left:50%;bottom:-6px;width:34px;height:12px;margin-left:-17px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,170,.95),rgba(255,220,100,0))}
@@ -511,7 +514,7 @@ input[type=range]{width:100%;accent-color:#ffd53d;height:44px}
 .empty{column-span:all;color:var(--ice);text-align:center;padding:28px;border-radius:22px}
 .more{display:flex;justify-content:center;margin-top:8px}
 .top nav a.adm{border-color:rgba(255,228,107,.55)}
-.admin{position:fixed;inset:0;z-index:45;display:none;overflow-y:auto;background:linear-gradient(180deg,rgba(4,50,140,.92),rgba(3,36,110,.96));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.admin{position:fixed;inset:0;z-index:45;display:none;overflow-y:auto;background:linear-gradient(180deg,#0a90e2 0%,#0687db 45%,#057bcc 100%);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .admin.open{display:block}
 .adwrap{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,40px) clamp(16px,4vw,32px) 60px}
 .adtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
